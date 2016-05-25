@@ -52,3 +52,5 @@ flSystem.setAccuracy(100);
 ~~~javascript
 var result = flSystem.calc(9);
 ~~~
+
+Время работы: _O(M * N)_, где M - количество входных множеств, N - точность системы.
