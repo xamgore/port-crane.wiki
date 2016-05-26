@@ -16,10 +16,11 @@ var flSystem = new FuzzyLogicSystem();
 ![example.png](https://github.com/xamgore/port-crane/blob/master/assets/example.png)
 
 ~~~javascript
-flSystem.addInputSet("Близко", new FuzzyInterval(0, 0, 5, 10));    //трапеция
-flSystem.addInputSet("Средне", new FuzzyNumber(5, 10, 15));        //треугольник
-flSystem.addInputSet("Далеко", new FuzzyInterval(10, 15, 20, 20)); //трапеция
+flSystem.addInputSet(0, "Близко", new FuzzyInterval(0, 0, 5, 10));    //трапеция
+flSystem.addInputSet(0, "Средне", new FuzzyNumber(5, 10, 15));        //треугольник
+flSystem.addInputSet(0, "Далеко", new FuzzyInterval(10, 15, 20, 20)); //трапеция
 ~~~
+0 - индекс входной системы. В этом примере она одна.
 
 **Добавление выходных множеств**
 
@@ -31,9 +32,9 @@ flSystem.addOutputSet("Быстро", new FuzzyInterval(5, 10, 15, 15));
 
 **Определение правил**
 ~~~javascript
-flSystem.setRule("Близко", "Медленно"); //Если расстояние == "Близко", то изменение скорости = "Медленно"
-flSystem.setRule("Средне", "Медленно");
-flSystem.setRule("Далеко", "Быстро");
+flSystem.setRule(["Близко"], "Медленно"); //Если расстояние == "Близко", то изменение скорости = "Медленно"
+flSystem.setRule(["Средне"], "Медленно");
+flSystem.setRule(["Далеко"], "Быстро");
 ~~~
 
 **Задание точности**
@@ -50,7 +51,7 @@ flSystem.setAccuracy(100);
 Предположим, что система настроена. Чтобы получить изменение скорости, при условии что до палубы 9 метров, достаточно сделать следующее:
 
 ~~~javascript
-var result = flSystem.calc(9);
+var result = flSystem.calc([9]);
 ~~~
 
 Время работы: _O(M * N)_, где M - количество входных множеств, N - точность системы.
